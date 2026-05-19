@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "HEH Day 4 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "jobId", "value": "1" },
+    { "key": "proposalId", "value": "1" },
+    { "key": "contractId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Register Freelancer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Freelancer User\",\n  \"email\": \"freelancer@example.com\",\n  \"phone\": \"0712345678\",\n  \"password\": \"Password1\",\n  \"role\": \"freelancer\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Register Employer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Employer User\",\n  \"email\": \"employer@example.com\",\n  \"phone\": \"254712345678\",\n  \"password\": \"Password1\",\n  \"role\": \"employer\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"employer@example.com\",\n  \"password\": \"Password1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Refresh Token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/refresh",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "List Jobs",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/jobs?sort=newest&page=1&limit=10" }
+    },
+    {
+      "name": "Create Job",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/jobs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Build backend API\",\n  \"description\": \"Build a secure backend API with authentication and jobs workflow.\",\n  \"category\": \"Backend\",\n  \"location\": \"Nairobi\",\n  \"budget\": 60000\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Job",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/jobs/{{jobId}}" }
+    },
+    {
+      "name": "Submit Proposal",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/jobs/{{jobId}}/proposals",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cover_letter\": \"I can build this backend API with clear validation, authentication, and clean route structure.\",\n  \"proposed_budget\": 55000,\n  \"timeline_days\": 7\n}"
+        }
+      }
+    },
+    {
+      "name": "Accept Proposal",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/jobs/{{jobId}}/proposals/{{proposalId}}/accept"
+      }
+    },
+    {
+      "name": "Fund Contract",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/contracts/{{contractId}}/fund"
+      }
+    },
+    {
+      "name": "Deliver Contract",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/contracts/{{contractId}}/deliver"
+      }
+    },
+    {
+      "name": "Approve Contract",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/contracts/{{contractId}}/approve"
+      }
+    },
+    {
+      "name": "Dispute Contract",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/contracts/{{contractId}}/dispute",
+        "body": { "mode": "raw", "raw": "{\n  \"reason\": \"The submitted work does not meet the agreed scope and delivery requirements.\"\n}" }
+      }
+    }
+  ]
+}
